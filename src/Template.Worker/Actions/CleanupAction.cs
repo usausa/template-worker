@@ -69,7 +69,7 @@ public sealed class CleanupAction : IAction
         });
     }
 
-    private ActionResult Execute(WorkerSetting.CleanupPolicy policy, long start, ref int processed, CancellationToken cancellationToken)
+    private ActionResult Execute(CleanupPolicySetting policy, long start, ref int processed, CancellationToken cancellationToken)
     {
         var policyStart = timeProvider.GetTimestamp();
         var succeeded = 0;
@@ -142,7 +142,7 @@ public sealed class CleanupAction : IAction
         return result;
     }
 
-    private static bool IsTarget(WorkerSetting.CleanupPolicy policy, FileInfo file, DateTime threshold)
+    private static bool IsTarget(CleanupPolicySetting policy, FileInfo file, DateTime threshold)
     {
         if (file.LastWriteTimeUtc >= threshold)
         {
@@ -157,7 +157,7 @@ public sealed class CleanupAction : IAction
         return !((file.Length < policy.MinSize) || (file.Length > policy.MaxSize));
     }
 
-    private void Compare(WorkerSetting.CleanupPolicy policy, ActionResult result)
+    private void Compare(CleanupPolicySetting policy, ActionResult result)
     {
         var key = $"{Name}.{policy.Name}";
         var previous = history.Load(key);

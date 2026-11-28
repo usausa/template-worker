@@ -16,7 +16,11 @@ public sealed class HelloAction : IAction
 
     public ValueTask<ActionResult> ExecuteAsync(string[] args, CancellationToken cancellationToken)
     {
-        log.InfoHello(timeProvider.GetLocalNow(), String.Join(' ', args));
+        if (log.IsEnabled(LogLevel.Information))
+        {
+            log.InfoHello(timeProvider.GetLocalNow(), String.Join(' ', args));
+        }
+
         return ValueTask.FromResult(ActionResult.None);
     }
 }

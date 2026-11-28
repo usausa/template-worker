@@ -11,12 +11,12 @@ public sealed class ScheduleJob : ISchedulerJob
 
     private readonly IEnumerable<IAction> actions;
 
-    private readonly WorkerSetting.ScheduleEntry schedule;
+    private readonly ScheduleSetting schedule;
 
     public ScheduleJob(
         ILogger<ScheduleJob> log,
         IEnumerable<IAction> actions,
-        WorkerSetting.ScheduleEntry schedule)
+        ScheduleSetting schedule)
     {
         this.log = log;
         this.actions = actions;
